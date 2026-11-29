@@ -1,0 +1,36 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<header class="site-header">
+  <a class="brand" href={`${base}/`} aria-label="Sagar Maity home"><span class="brand-mark">S</span><span>Sagar Maity<span class="brand-dot">.</span></span></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu">
+    <span></span><span></span>
+  </button>
+  <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+    <a href={`${base}/#about`}>About</a>
+    <a href={`${base}/#skills`}>Skills</a>
+    <a href={`${base}/#projects`}>Projects</a>
+    <a href={`${base}/#education`}>Education</a>
+    <a class="nav-contact" href={`${base}/#contact`}>Let’s talk <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = document.querySelector<HTMLElement>('#primary-nav');
+
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    toggle.setAttribute('aria-label', open ? 'Open navigation menu' : 'Close navigation menu');
+    nav?.classList.toggle('is-open', !open);
+  });
+
+  nav?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      toggle?.setAttribute('aria-expanded', 'false');
+      toggle?.setAttribute('aria-label', 'Open navigation menu');
+      nav.classList.remove('is-open');
+    });
+  });
+</script>

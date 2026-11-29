@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import { profile } from '../../data/site';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<BaseLayout title="Scientific Calculator | Sagar Maity" description="A Python and Tkinter scientific calculator academic project by Sagar Maity.">
+  <SiteHeader />
+  <main class="case-page section-shell">
+    <a class="back-link" href={`${base}/#projects`}>← Back to projects</a>
+    <header class="case-hero"><p class="eyebrow"><span class="status-dot"></span> COMPLETED ACADEMIC PROJECT</p><h1>Scientific<br /><em>Calculator.</em></h1><p class="case-lead">A desktop calculator built to practise Python, GUI development, and event handling.</p><ul class="tag-list"><li>Python</li><li>Tkinter</li><li>GUI Development</li></ul></header>
+    <div class="case-visual"><div class="calc-window case-calc" aria-label="Decorative calculator interface"><div class="calc-top"><span></span><span></span><span></span><i>PY · TKINTER</i></div><div class="calc-display"><small>sin(π / 2)</small><strong>1</strong></div><div class="calc-keys"><b>sin</b><b>cos</b><b>tan</b><b>÷</b><b>7</b><b>8</b><b>9</b><b>×</b><b>4</b><b>5</b><b>6</b><b>−</b><b>1</b><b>2</b><b>3</b><b>+</b><b>AC</b><b>0</b><b>.</b><b class="equals">=</b></div></div></div>
+    <div class="case-content"><aside class="case-meta"><span>PROJECT TYPE</span><strong>Academic · Desktop app</strong><span>TECHNOLOGIES</span><strong>Python, Tkinter</strong><span>REPOSITORY</span><strong>Repository link to be added</strong></aside><div class="case-story"><section><p class="eyebrow">01 / THE PROJECT</p><h2>A practical way to learn.</h2><p>This scientific calculator is a desktop application developed with Python and Tkinter. It performs standard and scientific calculations through a graphical interface.</p></section><section><p class="eyebrow">02 / WHAT I BUILT</p><h2>Interface and interaction.</h2><p>The project includes a graphical interface and event handling. These parts helped me apply programming fundamentals while organising calculator operations.</p><ul class="case-bullets"><li>Desktop interface built with Tkinter</li><li>Standard and scientific calculation operations</li><li>Event handling connected to calculator controls</li></ul></section><section><p class="eyebrow">03 / WHAT I LEARNED</p><h2>Learning by making.</h2><p>Building a complete desktop application gave me practice connecting interface actions with program logic. I plan to add more detail about design choices and challenges after I document the code.</p><div class="todo-note"><strong>Project details to add</strong><span>Add repository URL, screenshots, specific challenges, and lessons learned once documented.</span></div></section></div></div>
+    <div class="case-next"><span>MORE FROM MY LEARNING JOURNEY</span><a href={`${base}/projects/moodtune/`}>MoodTune · planned concept <span aria-hidden="true">↗</span></a></div>
+    <a class="case-contact" href={`mailto:${profile.email}`}>Interested in connecting? Say hello ↗</a>
+  </main>
+</BaseLayout>

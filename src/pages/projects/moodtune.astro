@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import { profile } from '../../data/site';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<BaseLayout title="MoodTune Concept | Sagar Maity" description="MoodTune is a planned mood-based music recommendation concept by Sagar Maity.">
+  <SiteHeader />
+  <main class="case-page section-shell">
+    <a class="back-link" href={`${base}/#projects`}>← Back to projects</a>
+    <header class="case-hero"><p class="eyebrow"><span class="status-dot status-planned"></span> PLANNED PROJECT · CONCEPT</p><h1>Mood<span class="accent">Tune.</span></h1><p class="case-lead">A concept for exploring how mood and music could come together in a recommendation experience.</p><ul class="tag-list"><li>Python</li><li>Machine-learning concepts</li><li>Web technologies</li></ul></header>
+    <div class="case-visual mood-case-visual"><div class="mood-window"><div class="mood-orb orb-one"></div><div class="mood-orb orb-two"></div><div class="mood-orb orb-three"></div><div class="mood-note"><span>MOODTUNE · CONCEPT</span><strong>What’s your<br />mood today?</strong><small>music for every feeling</small></div></div></div>
+    <div class="case-content"><aside class="case-meta"><span>PROJECT STATUS</span><strong>Planned concept</strong><span>IDEA</span><strong>Mood-based music discovery</strong><span>LANGUAGES</span><strong>Bengali, Hindi, English</strong></aside><div class="case-story"><section><p class="eyebrow">01 / THE IDEA</p><h2>Music for the moment.</h2><p>MoodTune is a planned web-based idea for recommending music based on a listener’s mood, with songs across Bengali, Hindi, and English music.</p></section><section><p class="eyebrow">02 / EXPLORATION AREAS</p><h2>A concept to develop.</h2><p>The project scope includes Python, machine-learning concepts, and web technologies. The implementation approach, recommendation method, and interface are still to be decided.</p><div class="todo-note"><strong>Still to define</strong><span>User flow, mood selection, recommendation logic, music data source, interface, and technical architecture.</span></div></section><section><p class="eyebrow">03 / NEXT STEP</p><h2>Turn the plan into a build.</h2><p>This page describes an idea only. I’ll update it with implementation details, screenshots, and lessons after development begins.</p></section></div></div>
+    <div class="case-next"><span>BACK TO THE WORK</span><a href={`${base}/projects/scientific-calculator/`}>Scientific Calculator <span aria-hidden="true">↗</span></a></div>
+    <a class="case-contact" href={`mailto:${profile.email}`}>Interested in connecting? Say hello ↗</a>
+  </main>
+</BaseLayout>
