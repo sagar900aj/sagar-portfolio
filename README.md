@@ -1,35 +1,67 @@
-# Sagar Maity Portfolio
+# Sagar Maity — Developer Portfolio
 
-A static Astro portfolio for Sagar Maity. It uses no paid services, external image dependencies, database, or contact-form backend.
+A responsive, static portfolio built with [Astro](https://astro.build/) to share my projects, technical interests, education, and contact details. It has no database or paid service dependency and is deployed with GitHub Pages.
+
+**Live site:** [sagar900aj.github.io/sagar-portfolio](https://sagar900aj.github.io/sagar-portfolio/)
+**GitHub profile:** [github.com/sagar900aj](https://github.com/sagar900aj)
+
+## Featured work
+
+| Project | Summary | Repository |
+| --- | --- | --- |
+| [EduTrack Pro](https://github.com/sagar900aj/EduTrack-Pro) | Offline-first student academic management app using HTML, CSS, JavaScript, LocalStorage, and Chart.js. | [Source](https://github.com/sagar900aj/EduTrack-Pro) |
+| [Scientific Calculator](https://github.com/sagar900aj/ScientificCalculator) | Python and Tkinter desktop calculator with basic and scientific functions. | [Source](https://github.com/sagar900aj/ScientificCalculator) |
+| [Computer Science & Technology study resources](https://github.com/sagar900aj/Computer-science-and-technology) | Diploma syllabus, notes, practice code, and study resources. | [Repository](https://github.com/sagar900aj/Computer-science-and-technology) |
+
+**MoodTune** is shown on the site as a planned concept. It is not presented as a completed or deployed project.
+
+## Built with
+
+- Astro and TypeScript data modules
+- Semantic HTML and responsive CSS
+- Small client-side scripts for mobile navigation
+- GitHub Actions and GitHub Pages
 
 ## Run locally
 
-1. Install Node.js 24 LTS or newer supported LTS and npm.
-2. In this folder, run `npm install`.
-3. Run `npm run dev` and open the local address printed in the terminal.
-4. Run `npm run build` to create the production site in `dist/`.
+Requirements: Node.js 24 or a current supported LTS release, with npm.
 
-## Before publishing
+```bash
+npm install
+npm run dev
+```
 
-- Check the email address and all resume facts in `src/data/site.ts`.
-- Add the Scientific Calculator repository URL and real screenshots if available.
-- Review whether you want your email public. The site does not include the full street address or phone number.
-- The resume download button is omitted until a public-safe PDF is added.
-- MoodTune is labelled as a planned project; update its status only after implementation.
+Open the local URL printed by Astro. Create a production build with:
 
-## GitHub Pages deployment
+```bash
+npm run build
+```
 
-The workflow in `.github/workflows/deploy.yml` builds and deploys the site after a push to `main`.
+The generated static site is written to `dist/`.
 
-1. Create a public GitHub repository named `sagar-portfolio` under `sagar900aj` and push these files to its `main` branch.
-2. In the repository, open **Settings → Pages** and set the source to **GitHub Actions**.
-3. Wait for the Actions workflow to finish. The project site will be available at `https://sagar900aj.github.io/sagar-portfolio/`.
+## Customize
 
-`astro.config.mjs` sets `base: '/sagar-portfolio'` for that repository name. If you choose another repository name, update `base` to match. For the account-level `sagar900aj.github.io` repository, use `base: '/'`.
+- Update profile, skills, projects, education, certificates, and repository links in `src/data/site.ts`.
+- Edit homepage sections in `src/pages/index.astro`.
+- Project case studies are Astro routes under `src/pages/projects/`.
+- Shared project cards and navigation live in `src/components/`.
+- Global layout and responsive styles are in `src/styles/global.css`.
+- Add a public-safe resume PDF under `public/` before adding a download link.
 
-## Project details to add later
+Only include confirmed experience, project status, metrics, and contact information. The portfolio intentionally does not invent employment history or project outcome numbers.
 
-- Scientific Calculator repository link, screenshots, specific implementation decisions, and challenges.
-- MoodTune implementation details after development begins.
-- A reviewed PDF resume if you want a download link.
-- Any verified open-source contributions, articles, or additional projects.
+## Deploy to GitHub Pages
+
+The workflow at `.github/workflows/deploy.yml` installs dependencies, builds Astro, and publishes `dist/` when changes are pushed to `main`.
+
+1. Set the repository's **Settings → Pages → Build and deployment → Source** to **GitHub Actions**.
+2. Push a commit to `main` or manually start **Deploy portfolio to GitHub Pages** from the Actions tab.
+3. After the run succeeds, open [the portfolio site](https://sagar900aj.github.io/sagar-portfolio/).
+
+`astro.config.mjs` sets the project path to `/sagar-portfolio`. If the repository name changes, update `base` to match. For an account-level `sagar900aj.github.io` repository, set `base: '/'`.
+
+## Notes
+
+- All links are plain GitHub repository links unless a verified live demo is added.
+- The contact CTA uses email; there is no backend contact form.
+- The portfolio does not include the resume's full street address or phone number.

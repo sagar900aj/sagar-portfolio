@@ -17,12 +17,23 @@ export const skillGroups = [
 
 export const projects = [
   {
+    title: 'EduTrack Pro',
+    kind: 'Student academic management app',
+    description:
+      'An offline-first academic management app for admin, teacher, and student workflows, built with HTML, CSS, JavaScript, and browser storage.',
+    tags: ['HTML', 'CSS', 'JavaScript', 'LocalStorage'],
+    href: '/projects/edutrack-pro/',
+    repository: 'https://github.com/sagar900aj/EduTrack-Pro',
+    visual: 'edutrack',
+  },
+  {
     title: 'Scientific Calculator',
     kind: 'Completed academic project',
     description:
       'A desktop calculator built with Python and Tkinter for standard and scientific calculations, with a graphical interface and event handling.',
     tags: ['Python', 'Tkinter', 'GUI'],
     href: '/projects/scientific-calculator/',
+    repository: 'https://github.com/sagar900aj/ScientificCalculator',
     visual: 'calculator',
   },
   {
@@ -35,6 +46,12 @@ export const projects = [
     visual: 'moodtune',
   },
 ];
+
+export const studyResourcesRepository = {
+  title: 'Computer Science & Technology study resources',
+  description: 'A public collection of diploma syllabus materials, notes, practice code, and learning resources.',
+  href: 'https://github.com/sagar900aj/Computer-science-and-technology',
+};
 
 export const education = [
   {

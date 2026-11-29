@@ -5,10 +5,11 @@ interface Props {
   description: string;
   tags: string[];
   href: string;
-  visual: 'calculator' | 'moodtune';
+  repository?: string;
+  visual: 'calculator' | 'moodtune' | 'edutrack';
 }
 
-const { title, kind, description, tags, href, visual } = Astro.props;
+const { title, kind, description, tags, href, repository, visual } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
@@ -20,19 +21,28 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <div class="calc-display"><small>sin(π / 2)</small><strong>1</strong></div>
         <div class="calc-keys"><b>sin</b><b>cos</b><b>tan</b><b>÷</b><b>7</b><b>8</b><b>9</b><b>×</b><b>4</b><b>5</b><b>6</b><b>−</b><b>1</b><b>2</b><b>3</b><b>+</b><b>AC</b><b>0</b><b>.</b><b class="equals">=</b></div>
       </div>
+    ) : visual === 'edutrack' ? (
+      <div class="edu-window" aria-hidden="true">
+        <div class="edu-window-top"><span>EDUTRACK PRO</span><span>ACADEMIC DASHBOARD</span></div>
+        <div class="edu-window-body"><div class="edu-stat"><small>STUDENT RECORDS</small><strong>Overview</strong></div><div class="edu-stat"><small>ACADEMIC RESULTS</small><strong>Progress</strong></div><div class="edu-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="edu-roles"><span>ADMIN</span><span>TEACHER</span><span>STUDENT</span></div>
+      </div>
     ) : (
       <div class="mood-window" aria-hidden="true">
         <div class="mood-orb orb-one"></div><div class="mood-orb orb-two"></div><div class="mood-orb orb-three"></div>
         <div class="mood-note"><span>MOODTUNE · CONCEPT</span><strong>What’s your<br />mood today?</strong><small>music for every feeling</small></div>
       </div>
     )}
-    <span class="visual-index">0{visual === 'calculator' ? '1' : '2'}</span>
+    <span class="visual-index">0{visual === 'calculator' ? '2' : visual === 'edutrack' ? '1' : '3'}</span>
   </a>
   <div class="project-copy">
     <div class="project-heading"><span class="eyebrow">{kind}</span><span class="project-arrow" aria-hidden="true">↗</span></div>
     <h3><a href={`${base}${href}`}>{title}</a></h3>
     <p>{description}</p>
     <ul class="tag-list" aria-label="Technologies">{tags.map((tag) => <li>{tag}</li>)}</ul>
-    <a class="text-link" href={`${base}${href}`}>Read project story <span aria-hidden="true">→</span></a>
+    <div class="project-links">
+      <a class="text-link" href={`${base}${href}`}>Read project story <span aria-hidden="true">→</span></a>
+      {repository && <a class="text-link" href={repository} target="_blank" rel="noreferrer">GitHub repository <span aria-hidden="true">↗</span></a>}
+    </div>
   </div>
 </article>

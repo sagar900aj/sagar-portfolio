@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import { profile } from '../../data/site';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const repository = 'https://github.com/sagar900aj/EduTrack-Pro';
+---
+
+<BaseLayout title="EduTrack Pro | Sagar Maity" description="An offline-first student academic management app by Sagar Maity, built with HTML, CSS, JavaScript, and LocalStorage.">
+  <SiteHeader />
+  <main class="case-page section-shell">
+    <a class="back-link" href={`${base}/#projects`}>← Back to projects</a>
+    <header class="case-hero"><p class="eyebrow"><span class="status-dot"></span> WEB APPLICATION</p><h1>EduTrack<br /><em>Pro.</em></h1><p class="case-lead">An offline-first student academic performance management app designed around admin, teacher, and student workflows.</p><ul class="tag-list"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>LocalStorage</li><li>Chart.js</li></ul></header>
+    <div class="case-visual"><div class="edu-window"><div class="edu-window-top"><span>EDUTRACK PRO</span><span>ACADEMIC DASHBOARD</span></div><div class="edu-window-body"><div class="edu-stat"><small>STUDENT RECORDS</small><strong>Overview</strong></div><div class="edu-stat"><small>ACADEMIC RESULTS</small><strong>Progress</strong></div><div class="edu-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="edu-roles"><span>ADMIN</span><span>TEACHER</span><span>STUDENT</span></div></div></div>
+    <div class="case-content"><aside class="case-meta"><span>PROJECT TYPE</span><strong>Academic · Web app</strong><span>TECHNOLOGIES</span><strong>HTML, CSS, JavaScript</strong><span>DATA STORAGE</span><strong>Browser LocalStorage</strong><span>REPOSITORY</span><strong><a class="case-repo" href={repository} target="_blank" rel="noreferrer">View on GitHub ↗</a></strong></aside><div class="case-story"><section><p class="eyebrow">01 / THE PROJECT</p><h2>Academic workflows in one place.</h2><p>EduTrack Pro is a student academic performance management application built with browser-native web technologies. Its project plan and code describe role-specific flows for administrators, teachers, and students.</p></section><section><p class="eyebrow">02 / HOW IT IS BUILT</p><h2>Offline-first and modular.</h2><p>The application uses static HTML pages and shared JavaScript modules, with LocalStorage for browser-side persistence. Its structure separates authentication, storage, utilities, services, and page-specific behavior.</p><ul class="case-bullets"><li>Role-oriented admin, teacher, and student views</li><li>Student and teacher records, marks, and results workflows</li><li>LocalStorage-backed data and session handling</li><li>Responsive interface with academic chart views</li></ul></section><section><p class="eyebrow">03 / CONSTRAINTS & LEARNINGS</p><h2>Designed to work without a server.</h2><p>Keeping the app offline-first means data stays in the browser rather than syncing to a remote database. This keeps the project self-contained for learning and demonstration, while limiting shared access across devices.</p><p>The modular structure provided practice with application state, role-based UI flows, browser storage, and separating interface code from data operations.</p></section></div></div>
+    <div class="case-next"><span>MORE FROM MY LEARNING JOURNEY</span><a href={`${base}/projects/scientific-calculator/`}>Scientific Calculator <span aria-hidden="true">↗</span></a></div>
+    <a class="case-contact" href={`mailto:${profile.email}`}>Interested in connecting? Say hello ↗</a>
+  </main>
+</BaseLayout>
